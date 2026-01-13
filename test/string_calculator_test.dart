@@ -54,5 +54,9 @@ void main() {
     test('includes 1000 but ignores numbers greater than 1000', () {
       expect(calculator.add('1000,1001,2'), equals(1002));
     });
+
+    test('supports multi-character delimiter with bracket notation', () {
+      expect(calculator.add('//[***]\n1***2***3'), equals(6));
+    });
   });
 }
