@@ -4,7 +4,17 @@ class StringCalculator {
       return 0;
     }
 
-    final parts = numbers.split(RegExp(r'[,\n]'));
+    String delimiter = r'[,\n]';
+    String numbersToProcess = numbers;
+
+    if (numbers.startsWith('//')) {
+      final delimiterEndIndex = numbers.indexOf('\n');
+      final customDelimiter = numbers.substring(2, delimiterEndIndex);
+      delimiter = RegExp.escape(customDelimiter);
+      numbersToProcess = numbers.substring(delimiterEndIndex + 1);
+    }
+
+    final parts = numbersToProcess.split(RegExp(delimiter));
     int sum = 0;
     for (final part in parts) {
       sum += int.parse(part);
