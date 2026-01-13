@@ -4,7 +4,7 @@ class StringCalculator {
       return 0;
     }
 
-    final parts = numbers.split(',');
+    final parts = numbers.split(RegExp(r'[,\n]'));
     int sum = 0;
     for (final part in parts) {
       sum += int.parse(part);
