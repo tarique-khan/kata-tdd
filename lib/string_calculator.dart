@@ -9,7 +9,13 @@ class StringCalculator {
 
     if (numbers.startsWith('//')) {
       final delimiterEndIndex = numbers.indexOf('\n');
-      final customDelimiter = numbers.substring(2, delimiterEndIndex);
+      var customDelimiter = numbers.substring(2, delimiterEndIndex);
+
+      // Check if delimiter is in bracket notation: [delimiter]
+      if (customDelimiter.startsWith('[') && customDelimiter.endsWith(']')) {
+        customDelimiter = customDelimiter.substring(1, customDelimiter.length - 1);
+      }
+
       delimiter = RegExp.escape(customDelimiter);
       numbersToProcess = numbers.substring(delimiterEndIndex + 1);
     }
