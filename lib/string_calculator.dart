@@ -11,12 +11,18 @@ class StringCalculator {
       final delimiterEndIndex = numbers.indexOf('\n');
       var customDelimiter = numbers.substring(2, delimiterEndIndex);
 
-      // Check if delimiter is in bracket notation: [delimiter]
+      // Check if delimiter is in bracket notation: [delimiter] or multiple [delim1][delim2]
       if (customDelimiter.startsWith('[') && customDelimiter.endsWith(']')) {
-        customDelimiter = customDelimiter.substring(1, customDelimiter.length - 1);
-      }
+        // Extract all delimiters from brackets
+        final delimiterPattern = RegExp(r'\[([^\]]+)\]');
+        final matches = delimiterPattern.allMatches(customDelimiter);
+        final delimiters = matches.map((m) => RegExp.escape(m.group(1)!)).toList();
 
-      delimiter = RegExp.escape(customDelimiter);
+        // Join delimiters with OR (|) for alternation
+        delimiter = delimiters.join('|');
+      } else {
+        delimiter = RegExp.escape(customDelimiter);
+      }
       numbersToProcess = numbers.substring(delimiterEndIndex + 1);
     }
 
