@@ -15,14 +15,21 @@ class StringCalculator {
     }
 
     final parts = numbersToProcess.split(RegExp(delimiter));
+    final negatives = <int>[];
     int sum = 0;
+
     for (final part in parts) {
       final num = int.parse(part);
       if (num < 0) {
-        throw Exception('negative numbers not allowed $num');
+        negatives.add(num);
       }
       sum += num;
     }
+
+    if (negatives.isNotEmpty) {
+      throw Exception('negative numbers not allowed ${negatives.join(',')}');
+    }
+
     return sum;
   }
 }
