@@ -46,5 +46,13 @@ void main() {
         throwsA(predicate((e) => e.toString().contains('negative numbers not allowed -2,-3'))),
       );
     });
+
+    test('ignores numbers greater than 1000', () {
+      expect(calculator.add('2,1001'), equals(2));
+    });
+
+    test('includes 1000 but ignores numbers greater than 1000', () {
+      expect(calculator.add('1000,1001,2'), equals(1002));
+    });
   });
 }
