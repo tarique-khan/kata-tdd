@@ -17,7 +17,11 @@ class StringCalculator {
     final parts = numbersToProcess.split(RegExp(delimiter));
     int sum = 0;
     for (final part in parts) {
-      sum += int.parse(part);
+      final num = int.parse(part);
+      if (num < 0) {
+        throw Exception('negative numbers not allowed $num');
+      }
+      sum += num;
     }
     return sum;
   }
