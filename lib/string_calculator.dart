@@ -1,6 +1,8 @@
 class StringCalculator {
   int add(String numbers) {
-    // Implementation will be added following TDD
-    return 0;
+    if (numbers.isEmpty) {
+      return 0;
+    }
+    return int.parse(numbers);
   }
 }
