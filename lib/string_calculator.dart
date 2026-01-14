@@ -31,7 +31,10 @@ class StringCalculator {
     int sum = 0;
 
     for (final part in parts) {
-      final num = int.parse(part);
+      // Skip empty parts (from consecutive delimiters)
+      if (part.isEmpty) continue;
+      
+      final num = int.parse(part.trim());
       if (num < 0) {
         negatives.add(num);
       }

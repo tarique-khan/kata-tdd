@@ -62,5 +62,9 @@ void main() {
     test('supports multiple delimiters with bracket notation', () {
       expect(calculator.add('//[*][%]\n1*2%3'), equals(6));
     });
+
+    test('handles consecutive delimiters by skipping empty parts', () {
+      expect(calculator.add('1,,2'), equals(3));
+    });
   });
 }
